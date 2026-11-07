@@ -9,20 +9,27 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ecom.ecom.model.Category;
+import com.ecom.ecom.service.CategoryService;
 
 @RestController 
 public class CategoryController {
 
-    private List<Category> categories = new ArrayList<>();
+    private CategoryService categoryService;
+
+    
+
+    public CategoryController(CategoryService categoryService) {
+        this.categoryService = categoryService;
+    }
 
     @GetMapping("/api/public/categories")
     public List<Category> getCategories() {
-        return categories;
+        return categoryService.getAllCategories();
     }
 
     @PostMapping ("/api/public/categories")
     public String addCategory(@RequestBody Category category) {
-        categories.add(category);
+        categoryService.addCategory(category);
         return "Category added successfully";
     }
     
