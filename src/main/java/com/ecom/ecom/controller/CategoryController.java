@@ -11,12 +11,14 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ecom.ecom.model.Category;
 import com.ecom.ecom.service.CategoryService;
 
-@RestController 
+@RestController
+@RequestMapping ("/api/public")
 public class CategoryController {
 
     private CategoryService categoryService;
@@ -27,25 +29,25 @@ public class CategoryController {
         this.categoryService = categoryService;
     }
 
-    @GetMapping("/api/public/categories")
+    @GetMapping("/categories")
     public List<Category> getCategories() {
         return categoryService.getAllCategories();
     }
 
-    @PostMapping ("/api/public/categories")
+    @PostMapping ("/categories")
     public String addCategory(@RequestBody Category category) {
         categoryService.addCategory(category);
         return "Category added successfully";
     }
 
-    @DeleteMapping ("/api/public/categories/{categoryId}")
+    @DeleteMapping ("/categories/{categoryId}")
     public String deleteCategory(@PathVariable Long categoryId){
 
         String status = categoryService.deleteCategory(categoryId);
         return status;
     }
 
-    @PutMapping ("/api/public/categories/{categoryId}")
+    @PutMapping ("/categories/{categoryId}")
     public ResponseEntity<String> updateCategory(@PathVariable Long categoryId, @RequestBody Category category){
         try {
             categoryService.updateCategory(categoryId, category);
