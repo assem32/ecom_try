@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.ecom.ecom.model.Category;
 import com.ecom.ecom.service.CategoryService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping ("/api/public")
 public class CategoryController {
@@ -35,7 +37,7 @@ public class CategoryController {
     }
 
     @PostMapping ("/categories")
-    public String addCategory(@RequestBody Category category) {
+    public String addCategory(@Valid @RequestBody Category category) {
         categoryService.addCategory(category);
         return "Category added successfully";
     }
