@@ -28,4 +28,9 @@ public class GlobalExceptionHandler {
         );
         return new ResponseEntity<Map<String,String>>(repsonse,HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<String> myResourceNotFoundException(ResourceNotFoundException e) {
+        return new ResponseEntity<String>(e.getMessage(),HttpStatus.NOT_FOUND);
+    }
 }
