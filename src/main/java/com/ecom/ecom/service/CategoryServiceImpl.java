@@ -4,10 +4,9 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
+import com.ecom.ecom.exceptions.ApiException;
 import com.ecom.ecom.exceptions.ResourceNotFoundException;
 import com.ecom.ecom.model.Category;
 import com.ecom.ecom.repository.CategoryRepository;
@@ -24,11 +23,20 @@ public class CategoryServiceImpl implements CategoryService{
     
     @Override
     public List<Category> getAllCategories() {
+        List<Category> allCategories = categoryRepository.findAll();
+        if(allCategories.size() == 0){
+            throw new ApiException("No existing category");
+        }
         return categoryRepository.findAll();
     }
 
     @Override
     public void addCategory(Category category) {
+        Category category1 = categoryRepository.findByCategoryName(category.getCategoryName());
+
+        if(category1 != null){
+            throw new ApiException("Category with name " +category.getCategoryName()+" is found");
+        }
         categoryRepository.save(category);
     }
 

@@ -33,4 +33,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> myResourceNotFoundException(ResourceNotFoundException e) {
         return new ResponseEntity<String>(e.getMessage(),HttpStatus.NOT_FOUND);
     }
+
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<String> apiException(ApiException e) {
+        return new ResponseEntity<String>(e.getMessage(),HttpStatus.BAD_REQUEST);
+    }
 }
