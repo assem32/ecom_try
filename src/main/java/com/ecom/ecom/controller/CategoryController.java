@@ -44,18 +44,13 @@ public class CategoryController {
 
     @DeleteMapping ("/categories/{categoryId}")
     public String deleteCategory(@PathVariable Long categoryId){
-
         String status = categoryService.deleteCategory(categoryId);
         return status;
     }
 
     @PutMapping ("/categories/{categoryId}")
     public ResponseEntity<String> updateCategory(@PathVariable Long categoryId, @RequestBody Category category){
-        try {
             categoryService.updateCategory(categoryId, category);
             return new ResponseEntity<>("Updated", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Category not found", HttpStatus.NOT_FOUND);
-        }
     }
 }
