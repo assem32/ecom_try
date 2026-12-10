@@ -1,12 +1,13 @@
 package com.ecom.ecom.service;
 
 import com.ecom.ecom.model.Category;
+import com.ecom.ecom.payload.CategoryDto;
 import com.ecom.ecom.payload.CategoryResponse;
 
 public interface CategoryService {
     CategoryResponse getAllCategories();
 
-    void addCategory(Category category);
+    CategoryDto addCategory(CategoryDto categoryDto);
 
     String deleteCategory(Long categoryId);
 

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ecom.ecom.model.Category;
+import com.ecom.ecom.payload.CategoryDto;
 import com.ecom.ecom.payload.CategoryResponse;
 import com.ecom.ecom.service.CategoryService;
 
@@ -38,9 +39,9 @@ public class CategoryController {
     }
 
     @PostMapping ("/categories")
-    public String addCategory(@Valid @RequestBody Category category) {
-        categoryService.addCategory(category);
-        return "Category added successfully";
+    public ResponseEntity<CategoryDto> addCategory(@Valid @RequestBody CategoryDto category) {
+        CategoryDto categoryDto = categoryService.addCategory(category);
+        return new ResponseEntity<>(categoryDto,HttpStatus.CREATED);
     }
 
     @DeleteMapping ("/categories/{categoryId}")

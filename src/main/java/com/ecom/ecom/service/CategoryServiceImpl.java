@@ -44,13 +44,16 @@ public class CategoryServiceImpl implements CategoryService{
     }
 
     @Override
-    public void addCategory(Category category) {
+    public CategoryDto addCategory(CategoryDto categoryDto) {
+        Category category = modelMapper.map(categoryDto, Category.class);
         Category category1 = categoryRepository.findByCategoryName(category.getCategoryName());
 
         if(category1 != null){
-            throw new ApiException("Category with name " +category.getCategoryName()+" is found");
+            throw new ApiException("Category with name " +categoryDto.getCategoryName()+" is found");
         }
-        categoryRepository.save(category);
+        Category savedCategory =categoryRepository.save(category);
+        CategoryDto categoryDto2 = modelMapper.map(savedCategory, CategoryDto.class);
+        return categoryDto2;
     }
 
     @Override
