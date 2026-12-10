@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ecom.ecom.model.Category;
+import com.ecom.ecom.payload.CategoryResponse;
 import com.ecom.ecom.service.CategoryService;
 
 import jakarta.validation.Valid;
@@ -32,7 +33,7 @@ public class CategoryController {
     }
 
     @GetMapping("/categories")
-    public List<Category> getCategories() {
+    public CategoryResponse getCategories() {
         return categoryService.getAllCategories();
     }
 

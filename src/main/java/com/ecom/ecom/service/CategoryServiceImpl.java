@@ -3,12 +3,15 @@ package com.ecom.ecom.service;
 import java.util.List;
 import java.util.Optional;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.ecom.ecom.exceptions.ApiException;
 import com.ecom.ecom.exceptions.ResourceNotFoundException;
 import com.ecom.ecom.model.Category;
+import com.ecom.ecom.payload.CategoryDto;
+import com.ecom.ecom.payload.CategoryResponse;
 import com.ecom.ecom.repository.CategoryRepository;
 
 @Service 
@@ -17,17 +20,27 @@ public class CategoryServiceImpl implements CategoryService{
     @Autowired 
     private CategoryRepository categoryRepository;
 
+    @Autowired
+    private ModelMapper modelMapper;
+
 
     private Long nextCategoryId = 1L;
 
     
     @Override
-    public List<Category> getAllCategories() {
+    public CategoryResponse getAllCategories() {
         List<Category> allCategories = categoryRepository.findAll();
         if(allCategories.size() == 0){
             throw new ApiException("No existing category");
         }
-        return categoryRepository.findAll();
+
+        List<CategoryDto> categoryDtos = allCategories.stream().map(
+            category -> modelMapper.map(category, CategoryDto.class)
+        ).toList();
+
+        CategoryResponse categoryResponse= new CategoryResponse();
+        categoryResponse.setCategories(categoryDtos);
+        return categoryResponse;
     }
 
     @Override
