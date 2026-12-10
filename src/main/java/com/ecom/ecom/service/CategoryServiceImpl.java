@@ -75,7 +75,7 @@ public class CategoryServiceImpl implements CategoryService{
     }
 
     @Override
-    public Category updateCategory(Long categoryId, Category category) {
+    public CategoryDto updateCategory(Long categoryId, CategoryDto category) {
         Optional<Category> categoryOptional = categoryRepository.findById(categoryId);
 
         Category categorySaved = categoryOptional.orElseThrow(
@@ -86,9 +86,10 @@ public class CategoryServiceImpl implements CategoryService{
         )
         );
 
-       category.setCategoryId(categoryId);
-       categorySaved = categoryRepository.save(category);
-       return categorySaved;
+        Category categoryToUpdate = modelMapper.map(category, Category.class);
+       categoryToUpdate.setCategoryId(categoryId);
+       categorySaved = categoryRepository.save(categoryToUpdate);
+       return modelMapper.map(categorySaved, CategoryDto.class);
 
     }
     
