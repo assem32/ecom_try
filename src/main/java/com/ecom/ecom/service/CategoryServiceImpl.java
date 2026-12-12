@@ -46,6 +46,11 @@ public class CategoryServiceImpl implements CategoryService{
 
         CategoryResponse categoryResponse= new CategoryResponse();
         categoryResponse.setCategories(categoryDtos);
+        categoryResponse.setPageNumber(categoryPage.getNumber());
+        categoryResponse.setPageSize(categoryPage.getSize());
+        categoryResponse.setTotalElements(categoryPage.getTotalElements());
+        categoryResponse.setTotalPages(categoryPage.getTotalPages());
+        categoryResponse.setIsLastPage(categoryPage.isLast());
         return categoryResponse;
     }
 
