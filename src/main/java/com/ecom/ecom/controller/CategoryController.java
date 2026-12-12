@@ -1,8 +1,5 @@
 package com.ecom.ecom.controller;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -16,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ecom.ecom.config.AppConstants;
-import com.ecom.ecom.model.Category;
 import com.ecom.ecom.payload.CategoryDto;
 import com.ecom.ecom.payload.CategoryResponse;
 import com.ecom.ecom.service.CategoryService;
@@ -42,9 +38,11 @@ public class CategoryController {
         required = false) Integer pageNumber,
         @RequestParam(name= "pageSize",
         defaultValue = AppConstants.PAGE_SIZE,
-        required = false) Integer pageSize
+        required = false) Integer pageSize,
+        @RequestParam(name= "sortBy", defaultValue = AppConstants.SORT_BY, required = false) String sortBy,
+        @RequestParam(name= "sortOrder", defaultValue = AppConstants.SORT_ORDER, required = false) String sortOrder
  ) {
-        return categoryService.getAllCategories(pageNumber, pageSize);
+        return categoryService.getAllCategories(pageNumber, pageSize,sortBy,sortOrder);
     }
 
     @PostMapping ("/categories")
