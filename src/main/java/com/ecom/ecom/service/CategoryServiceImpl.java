@@ -26,10 +26,6 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Autowired
     private ModelMapper modelMapper;
-
-
-    private Long nextCategoryId = 1L;
-
     
     @Override
     public CategoryResponse getAllCategories(Integer pageNumber, Integer pageSize,String sortBy, String sortOrder) {

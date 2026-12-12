@@ -2,6 +2,8 @@ package com.ecom.ecom.exceptions;
 
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.ecom.ecom.payload.ApiResponse;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -30,12 +32,18 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<String> myResourceNotFoundException(ResourceNotFoundException e) {
-        return new ResponseEntity<String>(e.getMessage(),HttpStatus.NOT_FOUND);
+    public ResponseEntity<ApiResponse> myResourceNotFoundException(ResourceNotFoundException e) {
+        ApiResponse response = new ApiResponse();
+        response.setMessage(e.getMessage());
+        response.setSuccess(false);
+        return new ResponseEntity<ApiResponse>(response,HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(ApiException.class)
-    public ResponseEntity<String> apiException(ApiException e) {
-        return new ResponseEntity<String>(e.getMessage(),HttpStatus.BAD_REQUEST);
+    public ResponseEntity<ApiResponse> apiException(ApiException e) {
+        ApiResponse response = new ApiResponse();
+        response.setMessage(e.getMessage());
+        response.setSuccess(false);
+        return new ResponseEntity<ApiResponse>(response,HttpStatus.BAD_REQUEST);
     }
 }
