@@ -1,6 +1,10 @@
 package com.ecom.ecom.service;
 
 
+import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -9,6 +13,7 @@ import com.ecom.ecom.exceptions.ResourceNotFoundException;
 import com.ecom.ecom.model.Category;
 import com.ecom.ecom.model.Product;
 import com.ecom.ecom.payload.ProductDto;
+import com.ecom.ecom.payload.ProductResponse;
 import com.ecom.ecom.repository.CategoryRepository;
 import com.ecom.ecom.repository.ProductRepository;
 
@@ -42,6 +47,17 @@ public class ProductServiceImpl implements ProductService {
 
         
         return modelMapper.map(savedProduct,ProductDto.class);
+    }
+
+    @Override
+    public ProductResponse getAllProduct() {
+        List<Product> products = productRepository.findAll();
+        ProductResponse productResponse = new ProductResponse();
+        List<ProductDto> productDtos = products.stream().map(
+            product -> modelMapper.map(product, ProductDto.class)
+        ).collect(Collectors.toList());
+        productResponse.setProducts(productDtos);
+        return productResponse;
     }
     
 }

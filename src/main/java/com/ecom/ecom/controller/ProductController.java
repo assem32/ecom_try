@@ -11,7 +11,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ecom.ecom.model.Product;
 import com.ecom.ecom.payload.ProductDto;
+import com.ecom.ecom.payload.ProductResponse;
 import com.ecom.ecom.service.ProductService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/api")
@@ -27,4 +31,11 @@ public class ProductController {
             ProductDto productDto = productService.addProduct(product, categoryId);
         return new ResponseEntity<>(productDto,HttpStatus.CREATED);
     }
+
+    @GetMapping("public/product")
+    public ResponseEntity<ProductResponse> getAllProduct() {
+        ProductResponse productResponse = productService.getAllProduct();
+        return new ResponseEntity<>(productResponse,HttpStatus.OK);
+    }
+    
 }
