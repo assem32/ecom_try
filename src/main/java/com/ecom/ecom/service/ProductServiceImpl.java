@@ -59,5 +59,23 @@ public class ProductServiceImpl implements ProductService {
         productResponse.setProducts(productDtos);
         return productResponse;
     }
+
+    @Override
+    public ProductResponse getCategoryProduct(Long categoryId) {
+        Category category = categoryRepository.findById(
+            categoryId
+        ).orElseThrow( () ->
+         new ResourceNotFoundException("Category " , "categoryId", categoryId)
+        );
+
+        List<Product> products = productRepository.findByCategoryOrderByPrice(category);
+
+        ProductResponse productResponse = new ProductResponse();
+        List<ProductDto> productDtos = products.stream().map(
+            product -> modelMapper.map(product, ProductDto.class)
+        ).collect(Collectors.toList());
+        productResponse.setProducts(productDtos);
+        return productResponse;
+    }
     
 }

@@ -32,10 +32,16 @@ public class ProductController {
         return new ResponseEntity<>(productDto,HttpStatus.CREATED);
     }
 
-    @GetMapping("public/product")
+    @GetMapping("/public/product")
     public ResponseEntity<ProductResponse> getAllProduct() {
         ProductResponse productResponse = productService.getAllProduct();
         return new ResponseEntity<>(productResponse,HttpStatus.OK);
+    }
+    
+    @GetMapping("/public/category/{categoryId}/product")
+    public ResponseEntity<ProductResponse> getCategoryProdut(@PathVariable Long categoryId) {
+        ProductResponse productResponse = productService.getCategoryProduct(categoryId);
+        return new ResponseEntity <>(productResponse,HttpStatus.OK);
     }
     
 }

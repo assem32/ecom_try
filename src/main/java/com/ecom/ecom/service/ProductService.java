@@ -9,5 +9,7 @@ public interface ProductService {
     ProductDto addProduct(Product product, Long categoryId);
 
     ProductResponse getAllProduct();
+
+    ProductResponse getCategoryProduct(Long categoryId);
     
 }
