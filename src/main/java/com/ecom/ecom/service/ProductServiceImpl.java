@@ -77,5 +77,17 @@ public class ProductServiceImpl implements ProductService {
         productResponse.setProducts(productDtos);
         return productResponse;
     }
+
+    @Override
+    public ProductResponse searchProduct(String keyword) {
+        List<Product> products = productRepository.findByProductNameLikeIgnoreCase('%' + keyword + '%');
+
+        ProductResponse productResponse = new ProductResponse();
+        List<ProductDto> productDtos = products.stream().map(
+            product -> modelMapper.map(product, ProductDto.class)
+        ).collect(Collectors.toList());
+        productResponse.setProducts(productDtos);
+        return productResponse;
+    }
     
 }

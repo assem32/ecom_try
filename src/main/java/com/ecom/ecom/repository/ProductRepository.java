@@ -10,5 +10,7 @@ import com.ecom.ecom.model.Product;
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findByCategoryOrderByPrice(Category category);
-    
+
+    List<Product> findByProductNameLikeIgnoreCase(String keyword);
+
 }

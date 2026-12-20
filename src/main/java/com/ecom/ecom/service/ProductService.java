@@ -11,5 +11,7 @@ public interface ProductService {
     ProductResponse getAllProduct();
 
     ProductResponse getCategoryProduct(Long categoryId);
+
+    ProductResponse searchProduct(String keyword);
     
 }
