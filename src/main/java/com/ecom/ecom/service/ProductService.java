@@ -13,5 +13,7 @@ public interface ProductService {
     ProductResponse getCategoryProduct(Long categoryId);
 
     ProductResponse searchProduct(String keyword);
+
+    ProductDto updateProduct(ProductDto productDto, Long productId);
     
 }

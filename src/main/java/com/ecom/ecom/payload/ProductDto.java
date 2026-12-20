@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 public class ProductDto {
     private Long id;
     private String productName;
+    private String productDescription;
     private String productImage;
     private Integer productQuantity;
     private Double productPrice;

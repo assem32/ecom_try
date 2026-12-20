@@ -50,5 +50,12 @@ public class ProductController {
         return new ResponseEntity<>(productResponse,HttpStatus.OK);
     }
     
+    @PostMapping("/admin/product/{productId}")
+    public ProductDto updateProduct(@RequestBody ProductDto productDto, @PathVariable Long productId) {
+        ProductDto updatedProductDto = productService.updateProduct(productDto, productId);
+        
+        return updatedProductDto;
+    }
+    
     
 }
