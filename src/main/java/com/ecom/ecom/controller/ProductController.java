@@ -13,6 +13,8 @@ import com.ecom.ecom.model.Product;
 import com.ecom.ecom.payload.ProductDto;
 import com.ecom.ecom.payload.ProductResponse;
 import com.ecom.ecom.service.ProductService;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -55,6 +57,12 @@ public class ProductController {
         ProductDto updatedProductDto = productService.updateProduct(productDto, productId);
         
         return updatedProductDto;
+    }
+
+    @DeleteMapping("/admin/product/{productId}")
+    public ResponseEntity<String> deleteProduct(@PathVariable Long productId) {
+        productService.deleteProduct(productId);
+        return new ResponseEntity<>("Product deleted successfully", HttpStatus.OK);
     }
     
     

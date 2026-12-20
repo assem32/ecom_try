@@ -15,5 +15,7 @@ public interface ProductService {
     ProductResponse searchProduct(String keyword);
 
     ProductDto updateProduct(ProductDto productDto, Long productId);
+
+    void deleteProduct(Long productId);
     
 }
