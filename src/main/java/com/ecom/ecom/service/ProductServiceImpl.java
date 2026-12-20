@@ -30,20 +30,22 @@ public class ProductServiceImpl implements ProductService {
     private ModelMapper modelMapper;
 
     @Override
-    public ProductDto addProduct(Product product, Long categoryId) {
+    public ProductDto addProduct(ProductDto product, Long categoryId) {
         Category category = categoryRepository.findById(
             categoryId
         ).orElseThrow( () ->
          new ResourceNotFoundException("Category " , "categoryId", categoryId)
         );
 
-        product.setCategory(category);
+        Product productEntity = modelMapper.map(product, Product.class);
 
-        double specialPrice = product.getPrice() - ((product.getDiscount() * 0.01) * product.getPrice());
+        productEntity.setCategory(category);
 
-        product.setImageUrl("default.png");
+        double specialPrice = productEntity.getPrice() - ((productEntity.getDiscount() * 0.01) * productEntity.getPrice());
 
-        Product savedProduct = productRepository.save(product);
+        productEntity.setImageUrl("default.png");
+
+        Product savedProduct = productRepository.save(productEntity);
 
         
         return modelMapper.map(savedProduct,ProductDto.class);

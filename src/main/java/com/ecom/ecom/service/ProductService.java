@@ -6,7 +6,7 @@ import com.ecom.ecom.payload.ProductResponse;
 
 public interface ProductService {
 
-    ProductDto addProduct(Product product, Long categoryId);
+    ProductDto addProduct(ProductDto product, Long categoryId);
 
     ProductResponse getAllProduct();
 

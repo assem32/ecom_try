@@ -9,14 +9,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ecom.ecom.model.Product;
 import com.ecom.ecom.payload.ProductDto;
 import com.ecom.ecom.payload.ProductResponse;
 import com.ecom.ecom.service.ProductService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController
@@ -28,7 +26,7 @@ public class ProductController {
     
     @PostMapping("/admin/category/{categoryId}/product")
     public ResponseEntity<ProductDto> addProduct(
-        @RequestBody Product product,
+        @RequestBody ProductDto product,
         @PathVariable Long categoryId) {
             ProductDto productDto = productService.addProduct(product, categoryId);
         return new ResponseEntity<>(productDto,HttpStatus.CREATED);
@@ -53,10 +51,10 @@ public class ProductController {
     }
     
     @PostMapping("/admin/product/{productId}")
-    public ProductDto updateProduct(@RequestBody ProductDto productDto, @PathVariable Long productId) {
+    public ResponseEntity<ProductDto> updateProduct(@RequestBody ProductDto productDto, @PathVariable Long productId) {
         ProductDto updatedProductDto = productService.updateProduct(productDto, productId);
         
-        return updatedProductDto;
+        return new ResponseEntity<>(updatedProductDto, HttpStatus.OK);
     }
 
     @DeleteMapping("/admin/product/{productId}")
