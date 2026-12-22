@@ -1,19 +1,13 @@
 package com.ecom.ecom.service;
 
 
-import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -36,6 +30,12 @@ public class ProductServiceImpl implements ProductService {
 
     @Autowired
     private ModelMapper modelMapper;
+
+    @Autowired
+    private FileService fileService;
+
+    @Value("${project.image.path}")
+    private String path;
 
     @Override
     public ProductDto addProduct(ProductDto product, Long categoryId) {
@@ -142,10 +142,7 @@ public class ProductServiceImpl implements ProductService {
         Product product = productRepository.findById(productId)
         .orElseThrow(()-> new ResourceNotFoundException("Product", "productId", productId));
 
-
-        String path = "images/";
-
-        String fileName = updateImagePath(path, image);
+        String fileName = fileService.updateImagePath(path, image);
 
         product.setImageUrl(fileName);
 
@@ -154,24 +151,4 @@ public class ProductServiceImpl implements ProductService {
         return modelMapper.map(productUpdated, ProductDto.class);
     }
 
-    private String updateImagePath(String path, MultipartFile image) throws IOException {
-        String originalFileName = image.getOriginalFilename();
-
-        String randomId = UUID.randomUUID().toString();
-
-        String fileName = randomId.concat(originalFileName.substring(originalFileName.lastIndexOf('.')));
-
-        File folder = new File(path); 
-        if (!folder.exists()) {
-            folder.mkdirs();
-        }
-
-        String filePath = path + File.separator + fileName; 
-
-        Files.copy(image.getInputStream(), Paths.get(filePath), StandardCopyOption.REPLACE_EXISTING);
-        return fileName;
-    }
-
-
-    
 }
