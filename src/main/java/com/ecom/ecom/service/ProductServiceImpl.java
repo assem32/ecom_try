@@ -1,13 +1,21 @@
 package com.ecom.ecom.service;
 
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.ecom.ecom.exceptions.ResourceNotFoundException;
 import com.ecom.ecom.model.Category;
@@ -31,25 +39,36 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductDto addProduct(ProductDto product, Long categoryId) {
-        Category category = categoryRepository.findById(
-            categoryId
-        ).orElseThrow( () ->
-         new ResourceNotFoundException("Category " , "categoryId", categoryId)
-        );
+    Category category = categoryRepository.findById(categoryId)
+            .orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId", categoryId));
 
-        Product productEntity = modelMapper.map(product, Product.class);
+    double price = product.getProductPrice() != null ? product.getProductPrice() : 0.0;
+    double discount = product.getDiscount() != null ? product.getDiscount() : 0.0;
+    double specialPrice = price - ((discount * 0.01) * price);
 
-        productEntity.setCategory(category);
+    Product productEntity = new Product();
+    productEntity.setProductName(product.getProductName());
+    productEntity.setDescription(product.getProductDescription());
+    productEntity.setImageUrl("default.png");
+    productEntity.setQuantity(product.getProductQuantity());
+    productEntity.setPrice(price);
+    productEntity.setDiscount(discount);
+    productEntity.setSpecialPrice(specialPrice);
+    productEntity.setCategory(category);
 
-        double specialPrice = productEntity.getPrice() - ((productEntity.getDiscount() * 0.01) * productEntity.getPrice());
+    Product savedProduct = productRepository.save(productEntity);
 
-        productEntity.setImageUrl("default.png");
-
-        Product savedProduct = productRepository.save(productEntity);
-
-        
-        return modelMapper.map(savedProduct,ProductDto.class);
-    }
+    return new ProductDto(
+            savedProduct.getProductId(),
+            savedProduct.getProductName(),
+            savedProduct.getDescription(),
+            savedProduct.getImageUrl(),
+            savedProduct.getQuantity(),
+            savedProduct.getPrice(),
+            savedProduct.getDiscount(),
+            savedProduct.getSpecialPrice()
+    );
+}
 
     @Override
     public ProductResponse getAllProduct() {
@@ -117,5 +136,42 @@ public class ProductServiceImpl implements ProductService {
 
         productRepository.delete(product);
     }
+
+    @Override
+    public ProductDto updateImage(Long productId, MultipartFile image) throws IOException {
+        Product product = productRepository.findById(productId)
+        .orElseThrow(()-> new ResourceNotFoundException("Product", "productId", productId));
+
+
+        String path = "images/";
+
+        String fileName = updateImagePath(path, image);
+
+        product.setImageUrl(fileName);
+
+        Product productUpdated = productRepository.save(product);
+
+        return modelMapper.map(productUpdated, ProductDto.class);
+    }
+
+    private String updateImagePath(String path, MultipartFile image) throws IOException {
+        String originalFileName = image.getOriginalFilename();
+
+        String randomId = UUID.randomUUID().toString();
+
+        String fileName = randomId.concat(originalFileName.substring(originalFileName.lastIndexOf('.')));
+
+        File folder = new File(path); 
+        if (!folder.exists()) {
+            folder.mkdirs();
+        }
+
+        String filePath = path + File.separator + fileName; 
+
+        Files.copy(image.getInputStream(), Paths.get(filePath), StandardCopyOption.REPLACE_EXISTING);
+        return fileName;
+    }
+
+
     
 }

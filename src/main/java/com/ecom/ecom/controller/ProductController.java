@@ -1,13 +1,18 @@
 package com.ecom.ecom.controller;
 
+import java.io.IOException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.ecom.ecom.payload.ProductDto;
 import com.ecom.ecom.payload.ProductResponse;
@@ -62,6 +67,13 @@ public class ProductController {
         productService.deleteProduct(productId);
         return new ResponseEntity<>("Product deleted successfully", HttpStatus.OK);
     }
+
+    @PutMapping("/admin/product/{productId}")
+    public ResponseEntity<ProductDto> updateImage(@PathVariable Long productId,@RequestParam("image") MultipartFile image) throws IOException{
+        ProductDto productDto = productService.updateImage(productId,image);
+        return new ResponseEntity<>(productDto,HttpStatus.ACCEPTED);
+    }
+
     
     
 }
