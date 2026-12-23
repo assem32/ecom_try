@@ -11,7 +11,7 @@ public interface ProductService {
 
     ProductDto addProduct(ProductDto product, Long categoryId);
 
-    ProductResponse getAllProduct();
+    ProductResponse getAllProduct(Integer pageNumber, Integer pageSize,String sortBy, String sortOrder);
 
     ProductResponse getCategoryProduct(Long categoryId);
 

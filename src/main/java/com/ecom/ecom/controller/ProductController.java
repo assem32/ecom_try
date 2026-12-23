@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.ecom.ecom.config.AppConstants;
 import com.ecom.ecom.payload.ProductDto;
 import com.ecom.ecom.payload.ProductResponse;
 import com.ecom.ecom.service.ProductService;
@@ -38,8 +39,17 @@ public class ProductController {
     }
 
     @GetMapping("/public/product")
-    public ResponseEntity<ProductResponse> getAllProduct() {
-        ProductResponse productResponse = productService.getAllProduct();
+    public ResponseEntity<ProductResponse> getAllProduct(
+        @RequestParam(name= "pageNumber",
+        defaultValue = AppConstants.PAGE_NUMBER,
+        required = false) Integer pageNumber,
+        @RequestParam(name= "pageSize",
+        defaultValue = AppConstants.PAGE_SIZE,
+        required = false) Integer pageSize,
+        @RequestParam(name= "sortBy", defaultValue = AppConstants.SORT_BY_PRODUCT, required = false) String sortBy,
+        @RequestParam(name= "sortOrder", defaultValue = AppConstants.SORT_ORDER, required = false) String sortOrder
+    ) {
+        ProductResponse productResponse = productService.getAllProduct(pageNumber, pageSize, sortBy, sortOrder);
         return new ResponseEntity<>(productResponse,HttpStatus.OK);
     }
     

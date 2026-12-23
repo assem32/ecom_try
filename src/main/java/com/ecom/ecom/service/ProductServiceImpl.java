@@ -8,9 +8,14 @@ import java.util.stream.Collectors;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.ecom.ecom.exceptions.ApiException;
 import com.ecom.ecom.exceptions.ResourceNotFoundException;
 import com.ecom.ecom.model.Category;
 import com.ecom.ecom.model.Product;
@@ -71,13 +76,27 @@ public class ProductServiceImpl implements ProductService {
 }
 
     @Override
-    public ProductResponse getAllProduct() {
-        List<Product> products = productRepository.findAll();
+    public ProductResponse getAllProduct(Integer pageNumber, Integer pageSize,String sortBy, String sortOrder) {
+        Sort sortAndOrder = sortOrder.equalsIgnoreCase("asc") ? Sort.by(sortBy).ascending():Sort.by(sortBy).descending();
+        Pageable pageDetails = PageRequest.of(pageNumber, pageSize,sortAndOrder);
+        Page<Product> productPage = productRepository.findAll(pageDetails);
+        List<Product> products = productPage.getContent(); 
+
+        if(products.size() == 0){
+            throw new ApiException("No existing Product"); 
+        }
+
+        // List<Product> products = productRepository.findAll();
         ProductResponse productResponse = new ProductResponse();
         List<ProductDto> productDtos = products.stream().map(
             product -> modelMapper.map(product, ProductDto.class)
         ).collect(Collectors.toList());
         productResponse.setProducts(productDtos);
+        productResponse.setPageNumber(productPage.getNumber());
+        productResponse.setPageSize(productPage.getSize());
+        productResponse.setTotalElements(productPage.getTotalElements());
+        productResponse.setTotalPages(productPage.getTotalPages());
+        productResponse.setIsLastPage(productPage.isLast());
         return productResponse;
     }
 
